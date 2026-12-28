@@ -11,7 +11,9 @@ An interactive plant bioenergetics lab. Explore a plant cell, open a mitochondri
 
 ## Ejecución / Running
 
-GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+GitHub Pages (preferred independent deployment): Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+**Publicación actual / Current deployment:** the running site is served from the `/PlantCell/` directory of the existing `JavierBuezo/JavierBuezo.github.io` Pages repository. The canonical source is this repository. When changing source files, sync the deployed copy (only `index.html`, `style.css`, `engine.js`, `game.js`, `art.js`, `sound.js`, `i18n.js` and license files). Once standalone project Pages is enabled, it can replace that mirror at the same URL. No homepage or unrelated files were changed.
 
 También se puede abrir `index.html` directamente en un navegador moderno o servirlo localmente:
 
