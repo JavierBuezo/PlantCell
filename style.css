@@ -6,3 +6,16 @@
 /* Hit targets match the two foreground sprites; ancillary organelles never intercept clicks. */
 .chloro-target{left:18.3%;top:48.2%;width:28%;height:34%}.mito-target{left:82%;top:48.2%;width:28%;height:34%}.map-target{justify-content:flex-end;align-items:center}.map-label{margin:0 0 -7px 0}.map-label .target-dot{left:-5px}.map-target.active .map-label{box-shadow:0 0 9px #bde97955,2px 2px 0 #132c21}.mito-target.active .map-label{box-shadow:0 0 9px #ffc89155,2px 2px 0 #132c21}
 @media(max-width:720px){body[data-view=cell] .scene-wrap{overflow-x:auto}body[data-view=cell] #scene{min-width:630px}body[data-view=cell] #map-targets{position:absolute;top:0;left:0;width:100%;min-width:630px;height:100%}.map-label{font-size:.72rem}}
+
+/* Control and alert styling shares the existing pixel-art game palette. */
+.lab-actions .tap-switch{display:flex;align-items:center;gap:6px;min-width:106px;padding:4px 8px 4px 4px;background:#233e41;color:#b8e4e6;border-color:#548b8e;line-height:1.2;text-align:left;font-size:.74rem;white-space:normal}
+.tap-switch canvas{width:37px;height:37px;image-rendering:pixelated;flex:0 0 37px}
+.lab-actions .tap-switch[aria-pressed=true]{background:#244a46;color:#bbf0e2;border-color:#78bbaf}
+.lab-actions .tap-switch[aria-pressed=false]{background:#48372f;color:#f5b5a0;border-color:#bb7565}
+.gly-head{display:flex;align-items:center;justify-content:space-between;gap:7px}.gly-head>div{min-width:0}.gly-head small{display:block;color:var(--muted);font-size:.69rem;margin-top:3px}
+.gly-switch{width:auto;min-width:70px;font-size:.67rem;padding:5px 6px;gap:5px;flex-shrink:0}.gly-switch .switch-led{width:10px;height:10px}.gly-switch[aria-pressed=true]{background:#80b8a5;border-color:#add6bd;color:#193b32}
+.auto-organ.alert,.gly-node.alert{border-color:#e48c77;background:#49362d}.auto-organ.alert .auto-input,.gly-node.alert small{color:#ffb5a4;font-weight:700}.auto-organ.alert .mini-progress,.gly-node.alert .mini-progress{border-color:#b86b5c}
+.auto-organ.alert .mini-progress>div,.gly-node.alert .mini-progress>div{background:#d5816c}
+.map-target.alert .map-label{border-color:#e2907f;color:#ffd2c5;box-shadow:0 0 8px #f07e6550}.map-target.alert .target-dot{background:#f49380}
+.live-dot.alert{background:#f2947d;box-shadow:0 0 10px #d98170}.reserve-item.alert{border-color:#e48c77;background:#472d29}.reserve-item.alert b{color:#ffc1ae}.in-transit{display:inline-block;margin-left:5px;color:#90d9c1;font-size:.62rem}
+@media(max-width:720px){.lab-actions .tap-switch{min-width:75px;padding:3px 5px 3px 2px;font-size:.68rem}.tap-switch canvas{width:28px;height:28px;flex-basis:28px}.gly-switch{font-size:.75rem}}

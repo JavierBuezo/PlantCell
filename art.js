@@ -45,6 +45,14 @@ function renderSun(canvas,on){const c=canvas.getContext('2d');c.clearRect(0,0,64
  ellipse(c,32,32,15,15,center,edge,3);ellipse(c,29,28,10,9,on?'#ffda79':'#a0a99a',on?'#ffd477':'#a0a99a',1);rect(c,24,23,6,3,on?'#fff5b4':'#c0c6b8');
  if(!on)line(c,[[18,45],[45,18]],'#34443b',5);
 }
+function renderTap(canvas,on){const c=canvas.getContext('2d');c.clearRect(0,0,48,48);c.imageSmoothingEnabled=false;
+ const metal=on?'#86b4ac':'#8c9283',edge='#213f39',hi=on?'#d1e6d6':'#b9bca6';
+ bevel(c,5,17,13,12,metal,edge,hi);bevel(c,12,14,24,17,metal,edge,hi);bevel(c,31,23,10,12,metal,edge,hi);
+ rect(c,19,7,5,9,metal);bevel(c,on?12:18,on?4:1,on?19:8,on?6:14,on?'#72c2bb':'#b76e60',edge,on?'#d3eee3':'#e5b7a4');
+ rect(c,6,20,5,4,hi);rect(c,34,32,5,3,'#254a41');
+ if(on){poly(c,[[36,36],[32,42],[34,46],[39,46],[41,42]],'#82daf0','#387d9f',1);rect(c,35,41,2,2,'#d7f0ff');}
+ else line(c,[[29,37],[43,45]],'#e69c86',3);
+}
 function renderOrgIcon(canvas,key){const c=canvas.getContext('2d');c.clearRect(0,0,80,52);(key==='chloro'?chloro:mito)(c,40,26,74,40,true,key==='chloro'?-.08:.12);}
 function labelPill(c,label,x,y,col='#d8ead2',size=12){c.font=`bold ${size}px ui-monospace, Consolas, monospace`;const w=c.measureText(label).width+14;rect(c,x-w/2,y-10,w,20,'#102b25d9');line(c,[[x-w/2,y-10],[x+w/2,y-10]],'#78947a88',1);text(c,label,x,y,col,size,'center',true);}
 function guide(c,points,color){c.save();c.globalAlpha=.55;arrow(c,points,color,2,[5,6]);c.restore();}
@@ -66,13 +74,13 @@ function cellBackground(c){rect(c,0,0,760,440,'#132b25');
  c.restore();}
 function staticRoute(c,points,col){c.save();c.globalAlpha=.29;arrow(c,points,col,2,[5,6]);c.restore();}
 function glyMachine(c,t,s,running){
- const f=PlantEngine.autoProgress(s,'gly'),on=s.auto.on.chloro||s.auto.on.mito;
+ const f=PlantEngine.autoProgress(s,'gly'),on=s.auto.on.gly,alert=PlantEngine.autoAlert(s,'gly');
  const col=running?'#c9ef81':'#a8c7a6',muted='#a9c8b3';
  // Glycolysis is linear, not a cycle: G3P oxidation and the two ATP-producing steps.
  const box=[[264,147],[496,147],[508,159],[508,276],[496,288],[264,288],[252,276],[252,159]];
- poly(c,box,running?'#28533f':'#30523e',running?'#8fbd78':'#678e67',2);
+ poly(c,box,alert?'#493830':running?'#28533f':'#30523e',alert?'#ed9a83':running?'#8fbd78':'#678e67',2);
  line(c,[[265,149],[495,149],[505,160]],running?'#bbdc93':'#789a72',2);
- text(c,t.glyLabel,380,162,col,13,'center',true);
+ text(c,t.glyLabel,380,162,alert?'#ffc0a8':col,13,'center',true);
  text(c,t.cytosol,380,177,muted,9,'center');
  const nodes=[{x:277,l:'G3P',k:'g3p'},{x:336,l:'1,3-BPG'},{x:407,l:'3-PG → PEP'},{x:480,l:t.shortPyr,k:'pyr'}];
  const links=[[[290,219],[319,219]],[[353,219],[379,219]],[[436,219],[463,219]]];
@@ -84,33 +92,49 @@ function glyMachine(c,t,s,running){
  for(const x of [371,449]){text(c,'ADP',x,190,'#e4d59b',9,'center');arrow(c,[[x,195],[x,205]],'#d1be83',1);}
  for(const [x,col] of [[303,C.cyan],[371,C.gold],[449,C.gold]])arrow(c,[[x,248],[x,259]],col,1);
  token(c,303,272,'NADH',C.cyan,13);token(c,371,272,'ATP',C.gold,13);token(c,449,272,'ATP',C.gold,13);
- if(running){const i=Math.min(2,Math.floor(f*3));stream(c,links[i],f*3-i,col,'C₃',1,9);if(f>.15&&f<.53)stream(c,[[303,230],[303,257]],(f-.15)*2.5,C.cyan,'NADH',1,10);if(f>.38&&f<.72)stream(c,[[371,230],[371,257]],(f-.38)*2.8,C.gold,'ATP',1,10);if(f>.7)stream(c,[[449,230],[449,257]],(f-.7)*3,C.gold,'ATP',1,10);}
+ // The carbon packet moves continuously across the lower pathway. A paused
+ // reaction retains its packet at its actual position rather than deleting it.
+ if(s.auto.jobs.gly&&!s.auto.jobs.gly.pending){const p=along([[277,219],[336,219],[407,219],[480,219]],f);token(c,p[0],p[1],running?'C₃':'C₃',running?col:'#9bac91',10);
+  for(const [x,begin,end,lab,colour] of [[303,.15,.48,'NADH',C.cyan],[371,.38,.72,'ATP',C.gold],[449,.7,.98,'ATP',C.gold]])if(f>=begin&&f<end){const q=(f-begin)/(end-begin);token(c,x,mix(230,260,q),lab,colour,10);}
+ }
+}
+// The map's named routes match the actual trips in the deterministic engine.
+const ROUTES={waterIn:[[42,12],[42,123],[64,156]],co2In:[[184,13],[184,126],[175,151]],g3pOut:[[228,203],[242,162],[256,125],[278,125]],g3pIn:[[278,125],[263,150],[266,195],[277,219]],pyrOut:[[480,219],[509,219],[516,265],[531,299]],pyrIn:[[531,299],[548,282],[547,255],[557,233]],o2Out:[[194,149],[230,83],[480,83],[565,119]],o2In:[[565,119],[598,139],[612,157]],co2Out:[[596,257],[577,340],[420,340],[165,340]],co2Recycle:[[165,340],[145,317],[145,263]],atpOut:[[677,249],[696,277],[710,307]]};
+const FLOW_COL={co2:'#f3b29c',water:'#a0e9fb',g3p:'#d0ed8a',pyr:'#a6e5d6',o2:'#9cc6ff',atpM:'#ffd46c'};
+function pool(c,x,y,label,count,color,alert=false,maxW=90){const txt=label+' '+count,edge=alert?'#f29982':color,fill=alert?'#512f2a':'#173e32';
+ c.font='bold 11px ui-monospace, Consolas, monospace';const w=Math.min(maxW,Math.max(51,c.measureText(txt).width+14));
+ // A compact pile makes accumulation visibly distinct from molecules still travelling.
+ for(let i=0;i<Math.min(3,count);i++){const xx=x-w/2+9+i*12;ellipse(c,xx,y-14-(i%2)*4,5,5,alert?'#d68c75':color,fill,1);}
+ bevel(c,x-w/2,y-10,w,21,fill,edge,alert?'#ffb49e60':color+'55');
+ text(c,txt,x,y+.5,alert?'#ffd0bc':color,11,'center',true);
+}
+function movingPacket(c,f,t){if(f.elapsed<0)return;const path=ROUTES[f.path];if(!path)return;const prog=Math.min(1,f.elapsed/f.duration),[x,y]=along(path,prog),color=FLOW_COL[f.key],label=f.key==='pyr'?t.shortPyr:f.key==='atpM'?'ATP':f.key==='g3p'?'G3P':f.key==='co2'?'CO₂':f.key==='o2'?'O₂':'H₂O';
+ c.save();const fade=Math.min(1,.5+prog*4);c.globalAlpha=fade;ellipse(c,x,y,15,15,color+'18',color+'55',1);token(c,x,y,label,color,12);if(f.n>1){rect(c,x+6,y-16,13,10,'#17352b');text(c,'×'+f.n,x+12,y-11,color,8,'center',true);}c.restore();
 }
 function atlas(c,time,t,s){
  cellBackground(c);
- const a=s.auto,photo=a.jobs.chloro,gly=a.jobs.gly,resp=a.jobs.mito,pa=PlantEngine.autoAllowed(s,'chloro')&&!!photo,ga=PlantEngine.autoAllowed(s,'gly')&&!!gly,ma=PlantEngine.autoAllowed(s,'mito')&&!!resp;
- const co2='#f3b29c',water='#a0e9fb',carbon='#d0ed8a',pyr='#a6e5d6',oxy='#9cc6ff',gold='#ffd46c';
- // Clear upper oxygen route and lower carbon-return route: separated from the carbon skeleton pathway.
- const waterIn=[[42,12],[42,123],[64,156]],co2In=[[184,13],[184,126],[175,151]],o2Out=[[194,149],[230,107],[487,107],[540,144]],o2In=[[487,107],[535,107],[564,151]],co2Out=[[596,257],[577,331],[420,331],[202,331]],co2Recycle=[[202,331],[165,331],[145,263]],g3pOut=[[228,207],[252,218],[271,218]],pyruvateOut=[[493,219],[519,208],[534,208]],atpOut=[[677,249],[696,277],[710,293]],ambientO2=[[758,149],[715,149],[686,164]];
+ const a=s.auto,photo=a.jobs.chloro,gly=a.jobs.gly,resp=a.jobs.mito,ps=PlantEngine.autoStatus(s,'chloro'),gs=PlantEngine.autoStatus(s,'gly'),ms=PlantEngine.autoStatus(s,'mito'),pa=ps==='autoRunning',ga=gs==='autoRunning',ma=ms==='autoRunning';
+ const pAlert=PlantEngine.autoAlert(s,'chloro'),gAlert=PlantEngine.autoAlert(s,'gly'),mAlert=PlantEngine.autoAlert(s,'mito');
  if(!s.light)rect(c,0,0,760,440,'#102b3032');
  else{c.save();c.globalAlpha=.11;poly(c,[[103,0],[140,0],[105,153],[65,153]],'#ffeb9c');poly(c,[[150,0],[176,0],[163,150],[133,150]],'#ffda73');c.restore();}
- // Dim guides are always shown; animated streams are tied to the actual engine jobs.
- staticRoute(c,waterIn,water);staticRoute(c,co2In,co2);staticRoute(c,o2Out,oxy);staticRoute(c,o2In,oxy);staticRoute(c,co2Out,co2);staticRoute(c,co2Recycle,co2);staticRoute(c,g3pOut,carbon);staticRoute(c,pyruvateOut,pyr);staticRoute(c,ambientO2,oxy);staticRoute(c,atpOut,gold);
- labelPill(c,'H₂O',42,91,water,11);labelPill(c,'CO₂',184,91,co2,11);labelPill(c,'O₂',386,105,oxy,11);labelPill(c,'CO₂',381,332,co2,11);
- // Both principal organelles remain recognisable when disabled; all others are background only.
- if(pa)ellipse(c,139,205,108,66,'#c9ed7520','#a4da6b77',3);if(ma)ellipse(c,623,205,108,66,'#ffd18216','#ffc78288',3);
+ const cols={waterIn:'water',co2In:'co2',g3pOut:'g3p',g3pIn:'g3p',pyrOut:'pyr',pyrIn:'pyr',o2Out:'o2',o2In:'o2',co2Out:'co2',co2Recycle:'co2',atpOut:'atpM'};
+ for(const [key,path] of Object.entries(ROUTES))staticRoute(c,path,cols[key]==='water'&&!s.waterOpen?'#b97e69':FLOW_COL[cols[key]]);
+ labelPill(c,'H₂O',42,91,s.waterOpen?FLOW_COL.water:'#efa892',11);labelPill(c,'CO₂',184,91,FLOW_COL.co2,11);
+ if(!s.waterOpen){line(c,[[33,42],[51,58]],'#f09683',3);line(c,[[51,42],[33,58]],'#f09683',3);}
+ if(pAlert||pa||ps==='autoLoading')ellipse(c,139,205,108,66,pAlert?'#e26f4820':'#c9ed7520',pAlert?'#f39581':'#a4da6b77',3);
+ if(mAlert||ma||ms==='autoLoading')ellipse(c,623,205,108,66,mAlert?'#e26f4820':'#ffd18216',mAlert?'#f39581':'#ffc78288',3);
  c.save();c.globalAlpha=a.on.chloro?1:.78;chloro(c,139,205,203,111,pa,-.08);c.restore();
  c.save();c.globalAlpha=a.on.mito?1:.78;mito(c,623,205,203,111,ma,.06);c.restore();
- glyMachine(c,t,s,ga);labelPill(c,'ATP',710,307,gold,11);
- if(pa){const f=PlantEngine.autoProgress(s,'chloro');
-  if(f<.64){mapFlow(c,waterIn,f*1.6,'H₂O',water,2,12);if(photo.co2.external)mapFlow(c,co2In,f*1.6,'CO₂',co2,2,12);if(photo.co2.reused)mapFlow(c,co2Recycle,f*1.6,'CO₂',co2,1,12);}
-  if(f>.47){mapFlow(c,g3pOut,(f-.47)*2,'G3P',carbon,1,12);mapFlow(c,o2Out,(f-.47)*2,'O₂',oxy,3,12);}
- }
- if(ga){const f=PlantEngine.autoProgress(s,'gly');if(f<.4)mapFlow(c,g3pOut,f*2.5,'G3P',carbon,1,12);if(f>.68)mapFlow(c,pyruvateOut,(f-.68)*3.1,t.shortPyr,pyr,1,12);}
- if(ma){const f=PlantEngine.autoProgress(s,'mito');
-  if(f<.62){mapFlow(c,pyruvateOut,f*1.6,t.shortPyr,pyr,1,13);if(resp.o2.reused)mapFlow(c,o2In,f*1.6,'O₂',oxy,2,12);if(resp.o2.external)mapFlow(c,ambientO2,f*1.6,'O₂',oxy,1,12);}
-  if(f>.4){mapFlow(c,atpOut,(f-.4)*1.8,'ATP',gold,2,13);mapFlow(c,co2Out,(f-.4)*1.8,'CO₂',co2,3,12);}
- }
+ glyMachine(c,t,s,ga);
+ // Arrivals flash briefly at the endpoint and are then represented by the real pool count.
+ for(const a of s.auto.arrivals){const path=ROUTES[a.path];if(!path)continue;const [x,y]=path.at(-1),f=a.elapsed/350;c.save();c.globalAlpha=(1-f)*.65;ellipse(c,x,y,10+f*10,10+f*10,'#00000000',FLOW_COL[a.key],2);c.restore();}
+ pool(c,278,125,t.poolG3P,s.reserve.g3p,FLOW_COL.g3p,gAlert&&s.reserve.g3p>0);
+ pool(c,531,299,t.shortPyr,s.reserve.pyr,FLOW_COL.pyr,mAlert&&(s.reserve.pyr<2||!a.on.mito));
+ pool(c,565,119,t.poolO2,s.reserve.o2,FLOW_COL.o2,mAlert&&(s.reserve.o2<5||!a.on.mito));
+ pool(c,165,340,t.poolCO2,s.reserve.co2,FLOW_COL.co2,false);
+ pool(c,699,315,t.poolATP,s.reserve.atpM,FLOW_COL.atpM,false,68);
+ // Trips have independent timers, so disabling a producer never makes its output vanish.
+ for(const f of a.flights)movingPacket(c,f,t);
 }
 // Membrane machinery: original pixel silhouettes, facets, channels and embedded lipid heads.
 const profiles={
@@ -186,4 +210,4 @@ function drawChloro(c,t,s,f,stage,active){zoomBase(c,t,s);const ps2=active&&stag
  wheel(c,278,345,60,f,calvin,t.calvinCycle,C.leaf);text(c,'RuBP',278,381,C.muted,11,'center');mol(c,'co2',75,340,.8);text(c,'CO₂',75,367,C.red,13,'center');arrow(c,[[100,340],[210,340]],'#d5b9a2',2);if(calvin){flow(c,[[96,340],[219,341]],f,C.red,'CO₂',3,12);flow(c,[[545,347],[380,322],[332,333]],f,C.cyan,'NADPH',3,14);flow(c,[[650,382],[422,385],[333,361]],f,C.gold,'ATP',3,13);flow(c,[[278,405],[388,405]],f,C.leaf,'G3P',2,13);}token(c,410,402,'G3P',C.leaf,18);if(s.output.g3p)text(c,'× '+s.output.g3p,443,402,C.leaf,13);
 }
 function frame(canvas,s,t,time,drop){const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;const st=s.run&&PlantEngine.stage(s),f=st?Math.min(1,s.run.elapsed/st.ms):0;const active=!!st&&!s.done&&!PlantEngine.blocked(s); if(s.view==='cell')atlas(c,time,t,s);else if(s.view==='mito')drawMito(c,t,s,f,st?.id,active);else drawChloro(c,t,s,f,st?.id,active);if(drop&&time-drop.time<700&&s.view!=='cell'){const p=Math.max(0,Math.min(1,(time-drop.time)/700));const x=mix(730,400,p),y=mix(75,280,p);mol(c,drop.key,x,y,1.15-p*.35);}}
-return {frame,icon,renderLogo,renderSun,renderOrgIcon};})();
+return {frame,icon,renderLogo,renderSun,renderTap,renderOrgIcon};})();

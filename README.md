@@ -1,13 +1,13 @@
 # PlantCell · Laboratorio de bioenergética vegetal
 
 **Autor / Author:** Javier Buezo Bravo  
-**Versión / Version:** 1.1-beta.1 · 28/12/2026
+**Versión / Version:** 1.2-beta.0 · 28/12/2026
 
 **[Jugar / Play (GitHub Pages)](https://javierbuezo.github.io/PlantCell/)**
 
-Una aventura interactiva de fisiología vegetal para estudiantes universitarios de primer curso. Explora una célula vegetal, abre la mitocondria o el cloroplasto, suministra sustratos y observa la maquinaria molecular en funcionamiento. En la vista celular activa o desactiva ambos orgánulos de forma independiente y observa el intercambio automático de agua, CO₂, G3P, piruvato, O₂ y ATP. El sol controla la luz en todas las vistas. Completa cuatro misiones manuales o experimenta en modo libre. No requiere cuentas.
+Una aventura interactiva de fisiología vegetal para estudiantes universitarios de primer curso. Explora una célula vegetal, abre la mitocondria o el cloroplasto, suministra sustratos y observa la maquinaria molecular en funcionamiento. En la vista celular activa o desactiva el cloroplasto, la glucólisis y la mitocondria de forma independiente y observa el intercambio automático de agua, CO₂, G3P, piruvato, O₂ y ATP. El sol controla la luz en todas las vistas; el grifo corta el suministro automático de agua. Las moléculas viajan hasta sus reservas y los bloqueos se indican en rojo. Completa cuatro misiones manuales o experimenta en modo libre. No requiere cuentas.
 
-An interactive plant bioenergetics lab. Explore a plant cell, open a mitochondrion or chloroplast, supply reactants and watch the molecular machinery work. Independent automatic organelle switches on the cellular map, a shared sun switch, cytosolic glycolysis and moving metabolites. Four manual missions, free play, bilingual interface, click/drag inputs, light control, pause, replay, and original procedural sound effects. No login, third-party libraries or analytics.
+An interactive plant bioenergetics lab. Explore a plant cell, open a mitochondrion or chloroplast, supply reactants and watch the molecular machinery work. Independent automatic chloroplast, glycolysis and mitochondrial switches, a shared sun switch, water tap, persistent molecule trips, visible pools and bottleneck alerts. Four manual missions, free play, bilingual interface, click/drag inputs, light control, pause, replay, and original procedural sound effects. No login, third-party libraries or analytics.
 
 ## Ejecución / Running
 
