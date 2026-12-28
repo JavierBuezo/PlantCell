@@ -1,6 +1,6 @@
 # Beta testing / Pruebas beta
 
-**Release:** 1.1-beta.0. Formative use, not automatic assessment. / Uso formativo, no evaluación automática.
+**Release:** 1.1-beta.1. Formative use, not automatic assessment. / Uso formativo, no evaluación automática.
 
 | Scenario | Expected result |
 |---|---|
@@ -27,4 +27,4 @@ Record browser/version, device, language, steps, expected vs actual, screenshot 
 
 - Automated model tests: 10 successful, including legacy manual input validation, O₂/CO₂ recycling, light gate, pause, replay and mission logic; linked automatic carbon flow, toggling/pause and dark respiration.
 - Prior 1.0-beta.1 public Chrome session: completed all four missions using the visible controls; verified invalid glucose, bilingual switching mid-run, pause/resume and 2×, dark start at 0% progress, recycled gases, cumulative reserve, replay, mute and full reset; also verified free play, drag-and-drop input and clearing the input. No application-origin errors were observed in the retrieved console log.
-- Original 1.1 atlas and animated traffic rendered in a local Canvas test. Actual audio audibility, physical touch devices, browser diversity, independent student testing and quantitative learning outcomes still need validation.
+- 1.1-beta.1: rendered the simplified cell atlas, linear glycolysis and both new membrane illustrations in local Canvas tests. Confirm cell map hit targets align with the corresponding sprites. Actual audio audibility, physical touch devices, browser diversity, independent student testing and quantitative learning outcomes still need validation.

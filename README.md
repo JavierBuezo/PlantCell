@@ -1,7 +1,7 @@
 # PlantCell · Laboratorio de bioenergética vegetal
 
 **Autor / Author:** Javier Buezo Bravo  
-**Versión / Version:** 1.1-beta.0 · 28/12/2026
+**Versión / Version:** 1.1-beta.1 · 28/12/2026
 
 **[Jugar / Play (GitHub Pages)](https://javierbuezo.github.io/PlantCell/)**
 
@@ -31,8 +31,8 @@ node --test tests/engine.test.js
 
 - `engine.js`: estado, recetas, etapas, balances, misiones / model, recipes, phases, balances and missions.
 - `game.js`: interfaz y eventos de entrada / UI and input events.
-- `art.js`: atlas pixel-art original y animaciones Canvas / original pixel-art atlas and Canvas animations.
-- `assets/cell-atlas.webp`: ilustración original del mapa celular / original cell map artwork.
+- `art.js`: atlas pixel-art esquemático y maquinaria de membrana dibujados en Canvas / schematic pixel-art atlas and membrane machinery in Canvas.
+- `assets/cell-atlas.webp`: concepto gráfico original de una versión anterior (no se carga en el juego) / archived original concept art (not loaded by the game).
 - `sound.js`: efectos de sonido breves con Web Audio / original procedural sound effects.
 - `i18n.js`: texto ES/EN / translations.
 - `style.css`, `index.html`: interfaz / UI.

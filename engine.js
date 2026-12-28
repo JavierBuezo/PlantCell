@@ -7,7 +7,7 @@ const zeros=()=>({pyr:0,o2:0,water:0,co2:0});
 // Automatic overview uses the same batch equivalents as the manual laboratory.
 // A separate timed job per process reserves its substrates at the start; jobs pause
 // while a manual laboratory is open so they cannot silently consume manual inputs.
-const AUTO_MS={chloro:6000,gly:2200,mito:5400};
+const AUTO_MS={chloro:6000,gly:3200,mito:5400};
 function makeAuto(){return {on:{chloro:false,mito:false},jobs:{chloro:null,gly:null,mito:null},totals:{chloro:0,gly:0,mito:0},external:{water:0,co2:0,o2:0}};}
 function toggleAuto(s,org){if(s.view!=='cell'||!(org in s.auto.on))return false;s.auto.on[org]=!s.auto.on[org];return true;}
 function autoAllowed(s,k){if(s.view!=='cell')return false;if(k==='gly')return s.auto.on.chloro||s.auto.on.mito;if(k==='chloro')return s.auto.on.chloro&&s.light;return s.auto.on.mito;}
