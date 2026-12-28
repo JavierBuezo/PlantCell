@@ -21,5 +21,5 @@ Record browser/version, device, language, steps, expected vs actual, screenshot 
 ## Release verification · 28/12/2026
 
 - Automated model tests: 5 successful, including input validation, O₂/CO₂ recycling, light gate, pause, replay, and mission logic.
-- Public Chrome session: completed all four missions using the visible controls; verified invalid glucose, bilingual switching mid-run, pause/resume and 2×, dark start at 0% progress, recycled gases, cumulative reserve, replay, mute and full reset. No application-origin errors were observed in the retrieved console log.
+- Public Chrome session: completed all four missions using the visible controls; verified invalid glucose, bilingual switching mid-run, pause/resume and 2×, dark start at 0% progress, recycled gases, cumulative reserve, replay, mute and full reset; also verified free play, drag-and-drop input and clearing the input. No application-origin errors were observed in the retrieved console log.
 - Inspected rendered cell and both membrane diagrams visually. Actual audio audibility, physical touch devices, browser diversity, independent student testing and quantitative learning outcomes still need validation.
