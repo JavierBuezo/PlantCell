@@ -1,19 +1,19 @@
 # PlantCell · Laboratorio de bioenergética vegetal
 
 **Autor / Author:** Javier Buezo Bravo  
-**Versión / Version:** 1.0-beta.1 · 28/12/2026
+**Versión / Version:** 1.1-beta.0 · 28/12/2026
 
 **[Jugar / Play (GitHub Pages)](https://javierbuezo.github.io/PlantCell/)**
 
-Una aventura interactiva de fisiología vegetal para estudiantes universitarios de primer curso. Explora una célula vegetal, abre la mitocondria o el cloroplasto, suministra sustratos y observa la maquinaria molecular en funcionamiento. Completa cuatro misiones o experimenta en modo libre. No requiere cuentas.
+Una aventura interactiva de fisiología vegetal para estudiantes universitarios de primer curso. Explora una célula vegetal, abre la mitocondria o el cloroplasto, suministra sustratos y observa la maquinaria molecular en funcionamiento. En la vista celular activa o desactiva ambos orgánulos de forma independiente y observa el intercambio automático de agua, CO₂, G3P, piruvato, O₂ y ATP. El sol controla la luz en todas las vistas. Completa cuatro misiones manuales o experimenta en modo libre. No requiere cuentas.
 
-An interactive plant bioenergetics lab. Explore a plant cell, open a mitochondrion or chloroplast, supply reactants and watch the molecular machinery work. Four missions, free play, bilingual interface, click/drag inputs, light control, pause, replay, and original procedural sound effects. No login, third-party libraries or analytics.
+An interactive plant bioenergetics lab. Explore a plant cell, open a mitochondrion or chloroplast, supply reactants and watch the molecular machinery work. Independent automatic organelle switches on the cellular map, a shared sun switch, cytosolic glycolysis and moving metabolites. Four manual missions, free play, bilingual interface, click/drag inputs, light control, pause, replay, and original procedural sound effects. No login, third-party libraries or analytics.
 
 ## Ejecución / Running
 
 GitHub Pages (preferred independent deployment): Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
-**Publicación actual / Current deployment:** the running site is served from the `/PlantCell/` directory of the existing `JavierBuezo/JavierBuezo.github.io` Pages repository. The canonical source is this repository. When changing source files, sync the deployed copy (only `index.html`, `style.css`, `engine.js`, `game.js`, `art.js`, `sound.js`, `i18n.js` and license files). Once standalone project Pages is enabled, it can replace that mirror at the same URL. No homepage or unrelated files were changed.
+**Publicación actual / Current deployment:** the running site is served from the `/PlantCell/` directory of the existing `JavierBuezo/JavierBuezo.github.io` Pages repository. The canonical source is this repository. When changing source files, sync the deployed copy (only `index.html`, `style.css`, `engine.js`, `game.js`, `art.js`, `sound.js`, `i18n.js` the `assets/` directory and license files). Once standalone project Pages is enabled, it can replace that mirror at the same URL. No homepage or unrelated files were changed.
 
 También se puede abrir `index.html` directamente en un navegador moderno o servirlo localmente:
 
@@ -31,7 +31,8 @@ node --test tests/engine.test.js
 
 - `engine.js`: estado, recetas, etapas, balances, misiones / model, recipes, phases, balances and missions.
 - `game.js`: interfaz y eventos de entrada / UI and input events.
-- `art.js`: atlas y animaciones dibujadas por código / original Canvas artwork and animations.
+- `art.js`: atlas pixel-art original y animaciones Canvas / original pixel-art atlas and Canvas animations.
+- `assets/cell-atlas.webp`: ilustración original del mapa celular / original cell map artwork.
 - `sound.js`: efectos de sonido breves con Web Audio / original procedural sound effects.
 - `i18n.js`: texto ES/EN / translations.
 - `style.css`, `index.html`: interfaz / UI.
